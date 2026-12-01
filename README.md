@@ -4,8 +4,22 @@ A checkers (English draughts, OpenSpiel dialect) engine in one 4 KB
 `main.py`, Python 3.13 standard library only. It plays the make.fun
 house gauntlet through the env at `MAKEFUN_ENV_URL`.
 
-`main.py` is an LZMA payload unpacked and run with `exec`; the payload
-is a minified copy of a readable engine kept outside the repository.
+`main.py` is the output of the official `makefun compress` step; the
+readable engine source it is built from is not committed.
+
+## Provenance and build
+
+The engine was written and tuned in an earlier agent session (1ec05c3c),
+whose transcript records its development. In a later session the readable
+source from that work (`tc-tools/main_readable.py`) was copied unchanged
+into the repository as `engine_src.py` and compressed with the competition
+kit's CLI, run from the repository root:
+
+    NODE_USE_ENV_PROXY=1 node <kit>/cli/makefun.mjs compress \
+        "$PWD/engine_src.py" --out "$PWD/main.py"
+
+`engine_src.py` is not committed (repository size limit); rerun compress
+after any change to it.
 
 ## The engine
 
