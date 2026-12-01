@@ -40,6 +40,17 @@ after any change to it.
 ## Determinism
 
 No clock, no randomness. Each move's node budget comes from a fixed
-13,000,000-node pool for the trial, shared out by the games left and the
+18,000,000-node pool for the trial, shared out by the games left and the
 moves already played in this game. The same positions always give the same
 moves, so a replay plays the same games.
+
+## v2 build
+
+v2 raises the pool from 13M (v1) to 18M nodes and makes the search about
+15% faster per node without changing it: the leaf no-move test is folded
+into the mobility count, mobility uses merged shifts, and the king hunt
+term uses distance rings. A fixed-node self-play trace is identical to
+v1's at the same node count. Local results on the kit's 7 practice
+trials (official env, real 360 s clock): Elo 1319, 1326, 1347, 1275,
+1302, 1353, 1270, mean 1313.1 (v1 at 13M: 1290.6). Max thinking was
+249 s of 360 s in any trial.
